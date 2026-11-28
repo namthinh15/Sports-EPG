@@ -1,4 +1,5 @@
 import gzip
+import os
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -15,22 +16,39 @@ KEYWORDS = ("fox", "caliente", "one", "championship")
 
 for idx, url in enumerate(SOURCES, 1):
     print(f"\n=== [{idx}/{len(SOURCES)}] {url} ===")
+    tmp_gz = "tmp_source.xml.gz"
+    tmp_xml = "tmp_source.xml"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            raw_bytes = resp.read()
+        with urllib.request.urlopen(req, timeout=120) as resp, open(tmp_gz, "wb") as f_out:
+            while True:
+                chunk = resp.read(1024 * 1024)
+                if not chunk:
+                    break
+                f_out.write(chunk)
 
-        xml_bytes = gzip.decompress(raw_bytes) if url.endswith(".gz") else raw_bytes
-        root = ET.fromstring(xml_bytes)
+        if url.endswith(".gz"):
+            with gzip.open(tmp_gz, "rb") as f_in, open(tmp_xml, "wb") as f_xml:
+                while True:
+                    chunk = f_in.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    f_xml.write(chunk)
+            parse_target = tmp_xml
+        else:
+            parse_target = tmp_gz
 
         matched = set()
-        for ch in root.findall("channel"):
-            cid = ch.attrib.get("id", "").strip()
-            names = [dn.text.strip() for dn in ch.findall("display-name") if dn.text and dn.text.strip()]
-            text_check = f"{cid} {' '.join(names)}".lower()
-
-            if any(kw in text_check for kw in KEYWORDS):
-                matched.add((cid, " / ".join(names)))
+        for event, elem in ET.iterparse(parse_target, events=("end",)):
+            if elem.tag == "channel":
+                cid = elem.attrib.get("id", "").strip()
+                names = [dn.text.strip() for dn in elem.findall("display-name") if dn.text and dn.text.strip()]
+                text_check = f"{cid} {' '.join(names)}".lower()
+                if any(kw in text_check for kw in KEYWORDS):
+                    matched.add((cid, " / ".join(names)))
+                elem.clear()
+            elif elem.tag == "programme":
+                elem.clear()
 
         if matched:
             for cid, dname in sorted(matched):
@@ -40,3 +58,7 @@ for idx, url in enumerate(SOURCES, 1):
 
     except Exception as err:
         print(f"  [Lỗi]: {err}")
+    finally:
+        for p in (tmp_gz, tmp_xml):
+            if os.path.exists(p):
+                os.remove(p)
