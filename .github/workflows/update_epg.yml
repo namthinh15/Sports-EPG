@@ -1,0 +1,33 @@
+name: Auto Update Custom Sports EPG
+
+on:
+  schedule:
+    # Tự động chạy mỗi ngày lúc 01:00 UTC (tức 08:00 sáng giờ Việt Nam)
+    - cron: '0 1 * * *'
+  workflow_dispatch: # Cho phép bấm chạy thủ công bất cứ lúc nào
+
+permissions:
+  contents: write
+
+jobs:
+  build-epg:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run EPG Filter Script
+        run: python filter_epg.py
+
+      - name: Commit and push updated EPG
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sports_epg.xml.gz
+          git commit -m "Update sports_epg.xml.gz" || exit 0
+          git push
