@@ -16,10 +16,10 @@ KEEP_IDS = {
     "beINSports1.au",
     "beINSports2.au",
     "beINSports3.au",
-    "FuboTV.ca",
+    "plex.tv.Fubo.Sports.Network.plex",
     "CalienteTV.mx",
     "sportdigital.Fussball.de",
-    "CBS.Sports.Network.HD.us2",
+    "CBS.Sports.HQ.us2",
     "one.championship",
 }
 
