@@ -19,7 +19,7 @@ KEEP_IDS = {
     "plex.tv.Fubo.Sports.Network.plex",
     "CalienteTV.mx",
     "sportdigital.Fussball.de",
-    "CBS.Sports.HQ.us2",
+    "CBS.Sports.Golazo.Network.us2",
     "one.championship",
 }
 
