@@ -17,7 +17,7 @@ KEEP_IDS = {
     "beINSports2.au",
     "beINSports3.au",
     "plex.tv.Fubo.Sports.Network.plex",
-    "FOX.SPORTS.HD.(FoxSportsHD).pe",
+    "FOX.SPORTS.PREMIUM.mx",
     "sportdigital.Fussball.de",
     "CBS.Sports.Golazo.Network.us2",
     "plex.tv.ONE.Championship.TV.plex",
