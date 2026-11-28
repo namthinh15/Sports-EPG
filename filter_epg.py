@@ -17,10 +17,10 @@ KEEP_IDS = {
     "beINSports2.au",
     "beINSports3.au",
     "plex.tv.Fubo.Sports.Network.plex",
-    "CalienteTV.mx",
+    "plex.tv.FOX.Sports.plex",
     "sportdigital.Fussball.de",
     "CBS.Sports.Golazo.Network.us2",
-    "one.championship",
+    "plex.tv.ONE.Championship.TV.plex",
 }
 
 print("Đang tải file EPG nguồn...")
