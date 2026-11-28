@@ -22,7 +22,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run EPG Filter Script
-        run: run: python scan_ids.py
+        run: python scan_ids.py
 
       - name: Commit and push updated EPG
         run: |
