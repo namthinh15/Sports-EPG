@@ -21,7 +21,7 @@ KEEP_IDS = {
     "sportdigital.Fussball.de",
     "CBS.Sports.Golazo.Network.us2",
     "plex.tv.ONE.Championship.TV.plex",
-    "Sky.Sports.Premier.League.de",
+    "Sky.Sport.Premier.League.de",
 }
 
 print("Đang tải file EPG nguồn...")
